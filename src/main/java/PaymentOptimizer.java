@@ -133,12 +133,12 @@ public class PaymentOptimizer {
 
         if (assignment.pointsUsed.compareTo(BigDecimal.ZERO) > 0) {
             System.out.println("Selected payment method for " + assignment.orderId +
-                    ": " + POINTS_METHOD + " Amount: " + assignment.pointsUsed);
+                    ": " + POINTS_METHOD + " Amount: " + assignment.pointsUsed.setScale(2, RoundingMode.HALF_UP));
         }
 
         if (assignment.cardUsed.compareTo(BigDecimal.ZERO) > 0) {
             System.out.println("Selected payment method for " + assignment.orderId +
-                    ": " + assignment.paymentMethod + " Amount: " + assignment.cardUsed);
+                    ": " + assignment.paymentMethod + " Amount: " + assignment.cardUsed.setScale(2, RoundingMode.HALF_UP));
         }
     }
 
@@ -248,7 +248,7 @@ public class PaymentOptimizer {
 
         payWithPointsIfPossible(orders, paymentMap, index, current, result, pointsMethod, order);
 
-        payWithCardsIfAvaible(orders, paymentMap, index, current, result, order);
+        payWithCardsIfAvailable(orders, paymentMap, index, current, result, order);
 
         payWithOtherMethod(orders, paymentMap, index, current, result, order, pointsMethod);
     }
@@ -280,7 +280,7 @@ public class PaymentOptimizer {
         }
     }
 
-    private static void payWithCardsIfAvaible(List<Order> orders, Map<String, PaymentMethod> paymentMap, int index, List<Assignment> current, List<List<Assignment>> result, Order order) {
+    private static void payWithCardsIfAvailable(List<Order> orders, Map<String, PaymentMethod> paymentMap, int index, List<Assignment> current, List<List<Assignment>> result, Order order) {
         if (order.promotions != null) {
             for (String promo : order.promotions) {
                 PaymentMethod method = paymentMap.get(promo);
