@@ -1,6 +1,6 @@
 # Payment Optimizer
 
-[![CI](https://github.com/Walker7071/Payment-Optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Walker7071/Payment-Optimizer/actions/workflows/ci.yml)
+[![CI](https://github.com/Walker7071/payment-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Walker7071/payment-optimizer/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Maven](https://img.shields.io/badge/build-Maven-C71A36)
 ![JUnit 5](https://img.shields.io/badge/tests-JUnit%205-25A162)
